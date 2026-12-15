@@ -6,7 +6,7 @@
 const textInput = document.getElementById("textInput");
 const analyzeButton = document.getElementById("analyzeButton");
 
-const API_URL = "http://127.0.0.1:8000/analyze";
+const API_URL = "https://detector-lens-api.onrender.com/analyze";
 
 const resultContainer = document.getElementById("analysisResult");
 
