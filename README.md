@@ -1,159 +1,90 @@
-# Detector_Lens
+## Running Locally
 
-**AI-Powered Text Analysis for AI-Writing Assessment and Scam Detection**
+Detector_Lens can also be run locally for development and testing.
 
-## Overview
+Running the application locally provides an alternative when the hosted backend is slow or temporarily unavailable. This is particularly useful because free hosting services may experience delays after periods of inactivity.
 
-Detector_Lens is an AI-powered text analysis project designed to help individuals and businesses assess digital communications for characteristics commonly associated with AI-generated writing and potential scam-related activity.
+### Requirements
 
-The project addresses two areas of digital content analysis:
+- Python 3.13.5
+- Google Gemini API key
+- Git
 
-1. **AI-Writing Assessment:** Examines submitted text for linguistic characteristics commonly associated with AI-generated content.
-2. **Scam Detection:** Analyses submitted text for indicators of potential scams, phishing, fraud and suspicious communication.
+### 1. Clone the repository
 
-Detector_Lens uses Google's Gemini API as its underlying language model to perform both assessments and return structured analysis results.
-
-The objective is to simplify the assessment process by providing two independent analyses in one consistent response.
-
-## Core Features
-
-### 1. AI-Writing Assessment
-
-Evaluates submitted text for characteristics commonly associated with AI-generated writing.
-
-Features include:
-- AI-writing assessment verdict.
-- Confidence score (0–100).
-- Explanation of the assessment.
-- Supporting linguistic indicators.
-- Inconclusive results when the available text provides insufficient evidence.
-
-**Assessment verdicts:**
-- Likely AI
-- Possibly AI
-- Inconclusive
-- Likely Human
-
-### 2. Scam Detection
-
-Examines submitted text for suspicious communication patterns and potential scam indicators.
-
-Features include:
-- Scam risk classification.
-- Confidence score (0–100).
-- Explanation of identified risks.
-- Supporting suspicious indicators.
-- Recommended safety actions.
-
-**Risk levels:**
-- Low
-- Medium
-- High
-
-### 3. Structured Analysis Output
-
-Detector_Lens returns structured JSON responses containing both assessments.
-
-Each assessment includes its own verdict or risk level, confidence score, explanation and indicators.
-
-This allows the results to be consumed by other applications, including a future frontend interface.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Backend development |
-| FastAPI | REST API framework |
-| Google Gemini API | AI-powered text analysis |
-| Google Gen AI SDK | Gemini integration |
-| Pydantic | Data validation and structured responses |
-| Uvicorn | ASGI server |
-| python-dotenv | Environment variable management |
-| Swagger UI | API documentation and testing |
-
-## Backend Architecture
-
-The backend follows a simple request-processing workflow:
-
-1. A client submits text to the API.
-2. FastAPI receives the request.
-3. The backend validates the submitted text.
-4. The analysis service sends the text to Gemini.
-5. Gemini performs two independent assessments:
-   - AI-writing assessment.
-   - Scam detection.
-6. Pydantic validates the structured response.
-7. FastAPI returns the results as JSON.
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Returns API status. |
-| GET | `/health` | Checks backend health. |
-| POST | `/analyze` | Analyses submitted text. |
-
-## Project Structure
-
-```text
-Detector_Lens/
-│
-├── Backend/
-│   ├── app/
-│   │   ├── services/
-│   │   │   └── detector.py
-│   │   ├── config.py
-│   │   └── main.py
-│   │
-│   ├── requirements.txt
-│   └── .env
-│
-├── .gitignore
-└── README.md
+```bash
+git clone https://github.com/KaraboKRB/Detector_Lens.git
 ```
 
-**Note:** The `.env` file is used locally and is excluded from version control.
+### 2. Navigate to the backend directory
 
-## Current Development Status
+```bash
+cd Detector_Lens/Backend
+```
 
-**Backend prototype implemented and tested locally.**
+### 3. Create a virtual environment
 
-The current implementation supports:
-- Text-based analysis.
-- Gemini API integration.
-- Independent AI-writing and scam assessments.
-- Structured JSON responses.
-- Confidence estimates.
-- Explanations and supporting indicators.
-- Recommended safety actions.
+```bash
+python -m venv .venv
+```
 
-The project currently operates as a backend prototype. Frontend development has not yet started, and the application is not publicly deployed.
+Activate it on Windows:
 
-## Future Improvements
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-Planned areas of development include:
+### 4. Install dependencies
 
-- Frontend development and user interface integration.
-- Improved analysis prompts and assessment consistency.
-- Expanded testing and evaluation datasets.
-- Integration with external threat-intelligence services.
-- Selective web-search capabilities.
-- URL reputation checks.
-- Database integration for persistent analysis history.
-- Support for additional document and communication formats.
+```bash
+pip install -r requirements.txt
+```
 
-## Limitations
+### 5. Configure environment variables
 
-- AI-writing assessments cannot reliably prove whether a person or AI authored a piece of text.
-- Confidence scores are model-generated estimates, not statistically calibrated probabilities.
-- Scam assessments are indicative and should not be treated as definitive verification.
-- Short or ambiguous text may produce inconclusive results.
-- AI-generated content is not automatically suspicious or fraudulent.
+Create a `.env` file inside the `Backend` directory:
 
-## Disclaimer
+```env
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=your_configured_model
+```
 
-Detector_Lens is an experimental project intended for educational and practical development purposes. Its results should be treated as indicators rather than definitive conclusions. Users should independently verify suspicious communications and avoid sharing sensitive information with untrusted services.
+Replace the placeholders with your own configuration. Keep your API key private and never commit it to GitHub.
 
----
+### 6. Start the backend
 
-**Built with Python, FastAPI and Google Gemini.**
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The backend API will be available at:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 7. Run the frontend
+
+Open the `Frontend` directory and start it using a local development server, such as the VS Code Live Server extension.
+
+The frontend will typically be available at:
+
+`http://127.0.0.1:5500`
+
+**Important:** For local testing, update the `API_URL` in `Frontend/script.js` to:
+
+```javascript
+const API_URL = "http://127.0.0.1:8000/analyze";
+```
+
+When using the hosted application, switch it back to the deployed backend URL.
+
+### Notes
+
+- The backend and frontend must both be running locally.
+- A valid Gemini API key is required for analysis.
+- Internet access is still required for Gemini API requests.
+- Local execution does not depend on the Render backend.
+- Keep `.env` private and do not upload it to your public repository.
